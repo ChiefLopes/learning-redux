@@ -1,5 +1,5 @@
 import { useDispatch, useSelector } from "react-redux";
-import { increment, decrement } from "../redux/features/counter/counterSlice";
+import { increment, decrement, reset } from "../redux/features/counter/counterSlice";
 
 const Counter = () => {
   // First: we read the data from the store
@@ -12,8 +12,14 @@ const Counter = () => {
     <div>
       <h1>Counter: {count}</h1>
       <h1>Name: {word}</h1>
-      <button onClick={() => dispatch(increment())}>Increment</button>
-      <button onClick={() => dispatch(decrement())}>Decrement</button>
+      <div style={{ padding: "20px", display: "flex", gap: "10px" }}>
+        <button onClick={() => dispatch(decrement())} className="bg-red-500">
+          decrease (-)
+        </button>
+        <button onClick={() => dispatch(increment())}>increase (+)</button>
+
+        <button onClick={() => dispatch(reset())}>Reset</button>
+      </div>
     </div>
   );
 };
